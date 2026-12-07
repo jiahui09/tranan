@@ -1,0 +1,16 @@
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #f4f6fb;
+}
+
+@media (prefers-color-scheme: dark) {
+  html,
+  body {
+    background: #0b1220;
+  }
+}

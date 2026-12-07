@@ -93,7 +93,7 @@ tests/
   fixtures/serendipity.json
 ```
 
-运行时不依赖 npm、没有构建步骤。`package.json` 仅用于运行 Node 内置测试。
+运行时不依赖 npm、没有构建步骤。开发测试使用 Node 内置测试，发布打包使用 Python 3 标准库。
 
 ## 开发与测试
 
@@ -126,9 +126,36 @@ npm test
 - Firefox 的 API 域名权限可以被用户单独撤销；若查询持续失败，请在 `about:addons` 中恢复该扩展的站点权限
 - 仅支持英英释义；音标和例句取决于 Wiktionary 条目质量
 - 没有发音音频、划词预填、拼写建议和中文翻译
-- 未包含 Chrome Web Store / Firefox AMO 的发布打包与签名流程
+- Firefox 长期安装需要 AMO 签名；本仓库生成的上传包尚未签名
 
 ## 隐私摘要
 
 云窗词典不收集账号、分析或广告数据。唯一的外部网络请求是你主动查询某个单词时，向 dictionaryapi.dev 发送该单词；最近查询记录仅保存在本地。
-# tranan
+
+## 开源许可
+
+原创代码采用 [MIT](LICENSE) 协议。词典数据的许可与代码分开，
+参见 [第三方内容声明](THIRD_PARTY_NOTICES.md)。
+
+## 发布打包
+
+需要 Python 3，无需安装依赖：
+
+```bash
+npm test
+npm run package
+```
+
+输出文件（不纳入 Git）：
+
+- `dist/cloud-window-dictionary-0.1.0-chrome-edge.zip`：上传 Chrome Web Store 或 Edge Add-ons。
+- `dist/cloud-window-dictionary-0.1.0-firefox.zip`：上传 Firefox AMO，由 AMO 签名。
+- `dist/SHA256SUMS`：包的 SHA-256 校验值。
+
+打包脚本仅包含运行文件、图标、许可证和第三方声明；`manifest.json` 位于 ZIP
+根目录，并按目标浏览器移除无关后台声明。源码中的通用清单保持不变。
+同一份源码重复打包的校验值一致。
+
+上传前仍需在商店后台提供截图、商店文案、公开隐私政策 URL 和发布者信息。
+Firefox 扩展 ID 在首次上架后应保持不变。后续更新必须递增 `manifest.json`
+与 `package.json` 的版本号后重新打包。

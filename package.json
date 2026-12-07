@@ -1,0 +1,15 @@
+{
+  "name": "cloud-window-dictionary",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "云窗词典 —— 轻量、无感的浏览器即查词典扩展",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/dictionary.test.js tests/history.test.js",
+    "package": "python3 scripts/package.py"
+  }
+}
